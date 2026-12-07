@@ -8,8 +8,30 @@
 <meta name="theme-color" content="#0B0D10">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="same-origin">
+<link rel="icon" href="img/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="img/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
+<link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-180.png" sizes="180x180">
+<link rel="manifest" href="site.webmanifest">
+<meta name="application-name" content="Iowa Tribe Police Department">
+<meta name="apple-mobile-web-app-title" content="ITPD">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Iowa Tribe Police Department">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Iowa Tribe Police Department | Iowa Tribe of Kansas and Nebraska">
+<meta property="og:description" content="The Iowa Tribe Police Department serves the Iowa Tribe of Kansas and Nebraska around the clock. Submit a tip, reach victim services, pay a citation, register or inspect a vehicle, and request a report.">
+<meta property="og:url" content="https://jward116.github.io/itpd-website/index.html">
+<meta property="og:image" content="https://jward116.github.io/itpd-website/img/share-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Iowa Tribe Police Department badge and name, over a photograph of an Iowa Tribal Police patrol vehicle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iowa Tribe Police Department | Iowa Tribe of Kansas and Nebraska">
+<meta name="twitter:description" content="The Iowa Tribe Police Department serves the Iowa Tribe of Kansas and Nebraska around the clock. Submit a tip, reach victim services, pay a citation, register or inspect a vehicle, and request a report.">
+<meta name="twitter:image" content="https://jward116.github.io/itpd-website/img/share-1200x630.jpg">
+<meta name="twitter:image:alt" content="The Iowa Tribe Police Department badge and name, over a photograph of an Iowa Tribal Police patrol vehicle">
 <link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=5546ddbf">
@@ -89,8 +111,8 @@
   <div class="masthead-bar">
     <a class="brand" href="index.html" aria-current="page">
       <picture>
-        <source type="image/webp" srcset="img/badge-96.webp 96w, img/badge-160.webp 160w, img/badge-256.webp 256w" sizes="(max-width: 768px) 48px, 76px">
-        <img class="brand-badge" src="img/badge-96.png" srcset="img/badge-96.png 96w, img/badge-160.png 160w" sizes="(max-width: 768px) 48px, 76px" width="96" height="96" alt="Iowa Tribe Police badge">
+        <source type="image/webp" srcset="img/badge-48.webp 48w, img/badge-76.webp 76w, img/badge-96.webp 96w, img/badge-144.webp 144w, img/badge-152.webp 152w, img/badge-228.webp 228w" sizes="(max-width: 768px) 48px, 76px">
+        <img class="brand-badge" src="img/badge-96.png" srcset="img/badge-48.png 48w, img/badge-76.png 76w, img/badge-96.png 96w, img/badge-144.png 144w, img/badge-152.png 152w, img/badge-228.png 228w" sizes="(max-width: 768px) 48px, 76px" width="96" height="96" alt="Iowa Tribe Police badge">
       </picture>
       <span class="brand-words">
         <span class="brand-name"><span>Iowa Tribe</span> <span>Police Department</span></span>
@@ -104,10 +126,12 @@
 
 <div class="hero">
   <picture class="hero-photo">
-    <source media="(max-width: 768px)" type="image/webp" srcset="img/hero-side-phone-720.webp 720w, img/hero-side-phone-1152.webp 1152w" sizes="100vw" width="1152" height="488">
-    <source media="(max-width: 768px)" srcset="img/hero-side-phone-720.jpg 720w, img/hero-side-phone-1152.jpg 1152w" sizes="100vw" width="1152" height="488">
-    <source type="image/webp" srcset="img/hero-side-800.webp 800w, img/hero-side-1200.webp 1200w, img/hero-side-1584.webp 1584w" sizes="(max-width: 1023px) 100vw, (max-width: 1180px) 943px, (max-width: 1472px) 80vw, 1178px" width="1584" height="672">
-    <img class="hero-img" src="img/hero-side-1200.jpg" srcset="img/hero-side-800.jpg 800w, img/hero-side-1200.jpg 1200w, img/hero-side-1584.jpg 1584w" sizes="(max-width: 1023px) 100vw, (max-width: 1180px) 943px, (max-width: 1472px) 80vw, 1178px" width="1584" height="672" alt="An Iowa Tribal Police patrol vehicle, seen from the side, parked beside a road below a wooded hill" fetchpriority="high">
+    <source media="(max-width: 768px)" type="image/avif" srcset="img/hero-side-phone-720.avif 720w, img/hero-side-phone-1152.avif 1152w, img/hero-side-phone-1536.avif 1536w" sizes="100vw" width="1152" height="488">
+    <source media="(max-width: 768px)" type="image/webp" srcset="img/hero-side-phone-720.webp 720w, img/hero-side-phone-1152.webp 1152w, img/hero-side-phone-1536.webp 1536w" sizes="100vw" width="1152" height="488">
+    <source media="(max-width: 768px)" srcset="img/hero-side-phone-720.jpg 720w, img/hero-side-phone-1152.jpg 1152w, img/hero-side-phone-1536.jpg 1536w" sizes="100vw" width="1152" height="488">
+    <source type="image/avif" srcset="img/hero-side-800.avif 800w, img/hero-side-1200.avif 1200w, img/hero-side-1584.avif 1584w, img/hero-side-2400.avif 2400w" sizes="(max-width: 1023px) 100vw, (max-width: 1180px) 943px, (max-width: 1472px) 80vw, (max-width: 1745px) 1179px, calc(100vw - 566px)" width="1584" height="672">
+    <source type="image/webp" srcset="img/hero-side-800.webp 800w, img/hero-side-1200.webp 1200w, img/hero-side-1584.webp 1584w, img/hero-side-2400.webp 2400w" sizes="(max-width: 1023px) 100vw, (max-width: 1180px) 943px, (max-width: 1472px) 80vw, (max-width: 1745px) 1179px, calc(100vw - 566px)" width="1584" height="672">
+    <img class="hero-img" src="img/hero-side-1200.jpg" srcset="img/hero-side-800.jpg 800w, img/hero-side-1200.jpg 1200w, img/hero-side-1584.jpg 1584w, img/hero-side-2400.jpg 2400w" sizes="(max-width: 1023px) 100vw, (max-width: 1180px) 943px, (max-width: 1472px) 80vw, (max-width: 1745px) 1179px, calc(100vw - 566px)" width="1584" height="672" alt="An Iowa Tribal Police patrol vehicle, seen from the side, parked beside a road below a wooded hill" fetchpriority="high">
   </picture>
   <div class="hero-panel">
     <figure class="hero-map">
@@ -347,7 +371,7 @@
         <span class="partner-words"><span class="partner-title">Brown County Sheriff&#39;s Office and dispatch</span><span class="partner-name">brownso.org<span class="visually-hidden"> (opens another website)</span></span></span>
       </a></li>
       <li><a class="partner" href="https://iowatribeofkansasandnebraska.com/" rel="noopener">
-        <span class="partner-seal"><img src="img/tribal-seal-120.png" srcset="img/tribal-seal-120.png 1x, img/tribal-seal-240.png 2x" width="89" height="120" alt="" loading="lazy" decoding="async"></span>
+        <span class="partner-seal"><picture><source type="image/webp" srcset="img/tribal-seal-68.webp 1x, img/tribal-seal-136.webp 2x, img/tribal-seal-204.webp 3x"><img src="img/tribal-seal-68.png" srcset="img/tribal-seal-68.png 1x, img/tribal-seal-136.png 2x, img/tribal-seal-204.png 3x" width="68" height="85" alt="" loading="lazy" decoding="async"></picture></span>
         <span class="partner-words"><span class="partner-title">Iowa Tribe of Kansas and Nebraska</span><span class="partner-name">The Tribe's own website<span class="visually-hidden"> (opens another website)</span></span></span>
       </a></li>
     </ul>
