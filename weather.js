@@ -2,6 +2,8 @@
    alerts for Brown and Doniphan counties (Kansas) and Richardson County (Nebraska). police\weather.py writes them into
    this site's weather.json when the site is published; this reads that one file from this same site and asks nothing
    of any other site.
+   The card is the plain one the officer prefers (2026-12-07: the illustrated sky of 2026-12-06 "looks cartoony"): the
+   site's own small weather drawings, the temperature, the next two periods, whether an alert is in effect.
    What is too old to be right is left off: a reading more than two hours old, a forecast period that has ended, an
    alert that has ended, and all of it once the file is a day old. "No weather alerts" is said only while the file is
    under three hours old. With nothing left to show, nothing is shown: the card and the alerts stay hidden. */
@@ -15,7 +17,7 @@
   var HOUR = 3600000;
   var zone = document.body.getAttribute("data-zone") || "America/Chicago";
   var NS = (document.querySelector("svg") || {}).namespaceURI;
-  /* the site's own weather drawings (build.py's list): the names weather.py gives, and the two marks the alerts use */
+  /* the site's own weather drawings (build.py's list): the names weather.py gives, and the marks the alerts use */
   var DRAW = {
     "sun": "#i-wx-sun", "moon": "#i-wx-moon", "cloud-sun": "#i-wx-cloud-sun", "cloud-moon": "#i-wx-cloud-moon",
     "cloud": "#i-wx-cloud", "rain": "#i-wx-rain", "showers": "#i-wx-showers", "storm": "#i-wx-storm",
@@ -23,6 +25,8 @@
     "hurricane": "#i-wx-hurricane", "hot": "#i-wx-hot", "cold": "#i-wx-cold",
     "warning": "#i-warning", "check": "#i-check", "chevron": "#i-chevron"
   };
+  var WEATHER = ["sun", "moon", "cloud-sun", "cloud-moon", "cloud", "rain", "showers", "storm", "snow", "ice", "wind",
+    "fog", "tornado", "hurricane", "hot", "cold"];
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -48,11 +52,42 @@
     svg.appendChild(use);
     return svg;
   }
-  /* a drawing in its round ground, or nothing when the NWS gave no picture the site has a drawing for */
+  /* a drawing in its round ground, or nothing when there is no drawing for the weather */
   function art(name, ground, cls) {
     var d = drawing(name, cls);
     return d ? add(el("span", ground), d) : null;
   }
+
+  /* with no picture code from the NWS, its words: "Light Rain and Fog/Mist" is rain */
+  var WORDS = [[/tornado|funnel/, "tornado"], [/hurricane|tropical/, "hurricane"], [/thunder|t-?storm/, "storm"],
+    [/sleet|freezing|ice/, "ice"], [/snow|flurr|blizzard/, "snow"], [/shower/, "showers"], [/rain|drizzle/, "rain"],
+    [/fog|mist|haze|smoke|dust/, "fog"], [/wind|breez|gust/, "wind"], [/mostly (sunny|clear)|few clouds/, "sun"],
+    [/partly|mostly cloudy|scattered|broken/, "cloud-sun"], [/cloud|overcast/, "cloud"], [/sun|clear|fair/, "sun"],
+    [/hot/, "hot"], [/cold/, "cold"]];
+  /* the sun by day and the moon by night, whatever the hour the reading was taken */
+  var FLIP = { "sun": "moon", "moon": "sun", "cloud-sun": "cloud-moon", "cloud-moon": "cloud-sun" };
+  function picture(icon, words, when) {
+    var name = WEATHER.indexOf(icon) >= 0 ? icon : null;
+    var text = String(words || "").toLowerCase();
+    for (var i = 0; !name && i < WORDS.length; i++) { if (WORDS[i][0].test(text)) { name = WORDS[i][1]; } }
+    var moonlit = /moon/.test(name || "");
+    return FLIP[name] && ((when === "night" && !moonlit) || (when === "day" && moonlit)) ? FLIP[name] : name;
+  }
+  /* how high the sun stands at a place at time t, in degrees (the almanac's short reckoning: near enough to tell day
+     from night) */
+  function sunHeight(t, lat, lon) {
+    var r = Math.PI / 180, d = t / 864e5 - 10957.5, g = (357.529 + 0.98560028 * d) * r;
+    var l = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * r, e = 23.439 * r;
+    var dec = Math.asin(Math.sin(e) * Math.sin(l)), ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l));
+    var ha = (280.46061837 + 360.98564736629 * d + lon) * r - ra;
+    return Math.asin(Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(ha)) / r;
+  }
+  /* day while the sun is up, night once it is down; between, the NWS's own picture is kept */
+  function hourOf(t, ask) {
+    var h = sunHeight(t, +(ask && ask.lat) || 39.9743, +(ask && ask.lon) || -95.299);
+    return h > 0 ? "day" : h > -6 ? "dusk" : "night";
+  }
+
   function time(text) {
     var t = text ? Date.parse(text) : NaN;
     return isNaN(t) ? null : t;
@@ -122,7 +157,7 @@
   }
 
   /* ---- the card: now, the next two periods, whether an alert is in effect, when it was updated ---- */
-  function drawNow(n) {
+  function drawNow(n, name) {
     var box = card.querySelector("[data-wx-now]");
     if (!box) { return; }
     var more = [];
@@ -133,7 +168,7 @@
     }
     if (n.humidity !== null && n.humidity !== undefined) { more.push("Humidity " + n.humidity + "%."); }
     var temp = add(el("p", "wx-temp"), String(n.temp), el("span", "wx-deg", "\u00B0F"));
-    add(box, art(n.icon, "wx-now-art", "wx-now-i"), temp, el("p", "wx-sky", n.text || "Now"),
+    add(box, art(name, "wx-now-art", "wx-now-i"), temp, el("p", "wx-sky", n.text || "Now"),
         more.length ? el("p", "wx-more", more.join(" ")) : null);
     box.hidden = false;
   }
@@ -144,7 +179,7 @@
       var li = el("li", "wx-period");
       var head = add(el("p", "wx-period-head"), el("span", "wx-period-name", p.name),
                      el("span", "wx-period-temp", (p.day ? "High " : "Low ") + p.temp + "\u00B0F"));
-      add(li, art(p.icon, "wx-period-art", "wx-period-i") || el("span"),
+      add(li, art(picture(p.icon, p.short, p.day ? "day" : "night"), "wx-period-art", "wx-period-i") || el("span"),
           add(el("div", "wx-period-words"), head, el("p", "wx-period-detail", p.detail || p.short)));
       box.appendChild(li);
     });
@@ -159,7 +194,7 @@
     var alerts = Array.isArray(d.alerts) ? d.alerts.filter(function (a) { return !a.ends || time(a.ends) > now; }) : null;
     if (bar && alerts && alerts.length) { drawAlerts(alerts, made, now); }
     if (!reading && !periods.length) { return; }
-    if (reading) { drawNow(reading); }
+    if (reading) { drawNow(reading, picture(reading.icon, reading.text, hourOf(now, d.ask))); }
     if (periods.length) { drawPeriods(periods); }
     var line = card.querySelector("[data-wx-alertline]");
     if (line && alerts && alerts.length && bar && !bar.hidden) {

@@ -56,7 +56,7 @@
     if (giveBack) { button.focus(); }
   }
 
-  each(document.querySelectorAll(".rail-btn[aria-controls]"), function (button) {
+  each(document.querySelectorAll(".hdr-btn[aria-controls]"), function (button) {
     var panel = document.getElementById(button.getAttribute("aria-controls"));
     if (!panel) { return; }
     button.addEventListener("click", function () {
