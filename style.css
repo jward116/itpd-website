@@ -567,6 +567,12 @@ body { padding-left: var(--rail-w); background: var(--itpd-black); }   /* the ra
 /* the speeding fines: one row for each speed, its fine at the right */
 .table-speeding { max-width: 46rem; }
 .table-speeding td { font-variant-numeric: tabular-nums; }
+/* on a phone all four columns, the fine among them, fit the screen with no sideways scrolling */
+@media (max-width: 34rem) {
+  .table-speeding .table { font-size: 0.86rem; }
+  .table-speeding .table th, .table-speeding .table td { padding: 0.45rem 0.45rem; }
+  .table-speeding .table thead th { white-space: normal; font-size: 0.74rem; letter-spacing: 0.02em; line-height: 1.15; }
+}
 .chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.12rem 0.55rem; border-radius: var(--radius); background: var(--itpd-silver-100); color: var(--itpd-navy-900); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap; }
 .chip-gold { background: var(--blue-50); color: var(--itpd-blue-700); }
 .chip-red { background: var(--red-50); color: var(--red-800); }
@@ -698,6 +704,50 @@ h3.sub { margin-top: var(--s-6); }
 .btn-row + .cite, .btn-row + p { margin-top: var(--s-3); }
 .fold + p, .fold + .more { margin-top: var(--s-4); }
 
+/* ---------- a list of links, one to a line ---------- */
+.link-list { display: grid; gap: 0.15rem; margin: 0; padding: 0; list-style: none; }
+.link-list li { margin: 0; }
+.link-list a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* the police policy manual, set out like one of the posted chapters */
+.doc-manual { max-width: 60rem; }
+.doc-manual .doc-num { color: var(--itpd-navy-700); font-size: 1.4rem; }
+
+/* ---------- a paper form to print and fill in by hand (the employment application, the statement form) ---------- */
+.paper { max-width: 52rem; margin-inline: auto; padding: clamp(1.25rem, 0.8rem + 2vw, 2.75rem); background: var(--itpd-white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--itpd-ink); }
+.paper-head { margin-bottom: var(--s-5); padding-bottom: var(--s-4); border-bottom: 3px double var(--itpd-navy-900); text-align: center; }
+.paper-head p { margin: 0; }
+.paper-tribe { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--itpd-storm-700); }
+.paper-dept { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--itpd-navy-900); }
+.paper-head h2 { margin: 0.4rem 0 0.2rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.paper-chief { font-weight: 700; color: var(--itpd-navy-900); }
+.paper-foot { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: 0.85rem; text-align: center; color: var(--itpd-storm-700); }
+.ap-section { margin: 0 0 var(--s-5); }
+.ap-title { margin: 0 0 var(--s-3); padding: 0.35rem 0.6rem; background: var(--itpd-navy-900); color: var(--itpd-white); font-size: 1.05rem; letter-spacing: 0.06em; }
+.ap-text { margin: 0 0 var(--s-3); font-size: 0.95rem; line-height: 1.5; }
+.ap-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.25rem 0.6rem; margin: 0 0 0.55rem; }
+.ap-label { font-size: 0.92rem; font-weight: 600; color: var(--itpd-navy-900); }
+.ap-blank { flex: 1 1 8rem; min-width: 6rem; min-height: 1.7rem; border-bottom: 1px solid var(--itpd-ink); }
+.ap-block { display: grid; gap: 0.35rem; margin: 0 0 var(--s-3); }
+.ap-block > .ap-blank { min-height: 1.9rem; }
+.ap-boxes { display: inline-flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.ap-box { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.92rem; }
+.ap-box::before { content: ""; width: 0.95rem; height: 0.95rem; border: 1.5px solid var(--itpd-ink); border-radius: 2px; }
+.ap-then { padding-left: 1.25rem; }
+.ap-list { margin: 0 0 var(--s-3); font-size: 0.95rem; }
+.ap-list li { margin-bottom: 0.15rem; }
+.ap-table-wrap { overflow-x: auto; margin: 0 0 var(--s-4); }
+.ap-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.ap-table caption { margin-bottom: 0.35rem; font-weight: 700; text-align: left; color: var(--itpd-navy-900); }
+.ap-table th, .ap-table td { height: 2.1rem; padding: 0.25rem 0.4rem; border: 1px solid var(--itpd-ink); text-align: left; vertical-align: top; }
+.ap-table thead th { background: var(--itpd-silver-100); color: var(--itpd-navy-900); font-weight: 700; }
+.ap-job { margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-3) 0.2rem; border: 1px solid var(--itpd-silver-300); border-radius: var(--radius); }
+.ap-job-title { margin: 0 0 var(--s-2); font-family: var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--itpd-navy-900); }
+.ap-sign { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 var(--s-4); margin: var(--s-4) 0 var(--s-3); }
+.ap-page { justify-content: flex-end; }
+.ap-page .ap-blank { flex: 0 0 3rem; min-width: 3rem; }
+@media (max-width: 40rem) { .ap-sign { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- forms ---------- */
 .form { display: grid; gap: var(--s-4); max-width: 44rem; padding: clamp(1.1rem, 0.8rem + 1.6vw, 2rem); background: var(--itpd-white); border: 1px solid var(--line); border-top: 4px solid var(--itpd-navy-700); border-radius: var(--radius); box-shadow: var(--shadow); }
 .form h2, .form h3 { margin-bottom: 0; }
@@ -711,6 +761,11 @@ h3.sub { margin-top: var(--s-6); }
 .field input[type="text"], .field input[type="tel"], .field input[type="email"], .field input[type="date"], .field input[type="search"],
 .field select, .field textarea { width: 100%; min-height: 2.9rem; padding: 0.6rem 0.75rem; background: var(--itpd-white); border: 2px solid var(--input-edge); border-radius: var(--radius); color: var(--itpd-ink); font: inherit; }
 .field textarea { min-height: 8rem; line-height: 1.45; resize: vertical; }
+.field textarea.short { min-height: 4.5rem; }
+.form div[data-when] { display: grid; gap: var(--s-4); }   /* fields shown for one choice keep the form's spacing */
+/* this copy of the site has no department server behind it (a copy on static hosting, or opened as a file) */
+.form-offline { padding: var(--s-3) var(--s-4); background: var(--blue-50); border-left: 5px solid var(--itpd-blue-600); border-radius: var(--radius); color: var(--itpd-ink); }
+.form-offline strong { color: var(--itpd-blue-700); }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--itpd-navy-900); }
 .field.bad input, .field.bad select, .field.bad textarea { border-color: var(--priority-1); }
 .error { margin: 0; color: var(--red-800); font-size: 0.9rem; font-weight: 700; }
@@ -765,6 +820,9 @@ h3.sub { margin-top: var(--s-6); }
 .page { background: var(--ground); }
 .band-white, .band-welcome { background: var(--ground); }
 .band-sand, .band-tint { background: var(--ground-band); border-block-color: var(--itpd-silver-300); }
+/* on the deeper band the quieter words (eyebrows, notes under a heading, citations) are one step darker, so they keep
+   4.5 to 1 there (#4A5663 on #D9E1EA is 5.7:1; on the white cards 7.5:1). Change it with the band colour above. */
+.band-sand, .band-tint { --itpd-storm-500: #4A5663; }
 .page-head { background: var(--ground); }
 
 /* The top strip with the badge and phone numbers is still white. To make it grey too, remove the comment marks
@@ -797,6 +855,15 @@ h3.sub { margin-top: var(--s-6); }
   .table tbody tr:nth-child(even) { background: #fff; }
   details.fold > .fold-body, details.fold:not([open]) > .fold-body { display: block; }
   h1, h2, h3 { color: #000; break-after: avoid; }
+  /* a paper form prints alone: no header, no footer, no page top, just the form */
+  .is-application .masthead, .is-application .page-head, .is-application .site-footer,
+  .is-statement .masthead, .is-statement .page-head, .is-statement .site-footer { display: none !important; }
+  .is-application .band, .is-statement .band { padding: 0; }
+  .paper { max-width: none; padding: 0; border: 0; box-shadow: none !important; }
+  .ap-title { background: #fff !important; color: #000 !important; border-bottom: 2px solid #000; padding-left: 0; }
+  .ap-row, .ap-block, .ap-job, .ap-sign, .ap-table-wrap, .ap-text { break-inside: avoid; }
+  .ap-employment, .ap-biographical, .ap-certify, .ap-duties, .ap-drug-testing, .ap-questionnaire, .ap-statement-more { break-before: page; }
+  .ap-table thead th { background: #fff !important; }
 }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }

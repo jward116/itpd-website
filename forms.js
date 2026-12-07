@@ -1,10 +1,39 @@
-/* The forms on the Police Department site: a tip, a request for a report, a request for a security check.
-   A form is sent to this site's own server and nowhere else. If the page was opened as a file, or the server is not
-   running, the form says so and gives the phone number instead of pretending it was sent. */
+/* The forms on the Police Department site: a tip, a request for a report or for records, a security check, a
+   complaint, a question or request. A form is sent to this site's own server and nowhere else. If the page was opened
+   as a file, or the copy of the site has no department server behind it (a copy on static hosting), the form says so
+   at its top and gives the phone number and the email address; and a form that cannot be sent says so, "Nothing was
+   sent", instead of pretending it was. It never fails silently. */
 (function () {
   "use strict";
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  /* is the department's server behind this copy of the site? It marks every answer with X-ITPD-Inbox: on; a copy on
+     static hosting does not. Asked once, of this same page only (a HEAD request: nothing is sent, nothing fails). */
+  function noServer(forms) {
+    each(forms, function (form) {
+      if (form.querySelector(".form-offline")) { return; }
+      var note = document.createElement("p");
+      note.className = "form-offline";
+      note.setAttribute("role", "note");
+      var strong = document.createElement("strong");
+      strong.textContent = "This copy of the site cannot send forms to the department. ";
+      note.appendChild(strong);
+      note.appendChild(document.createTextNode("Nothing you type here will be sent. " + (form.getAttribute("data-fallback") || "Please call the department instead.")));
+      var head = form.querySelector("h2");
+      form.insertBefore(note, head ? head.nextSibling : form.firstChild);
+    });
+  }
+  var sendable = document.querySelectorAll("form[data-send]");
+  if (sendable.length) {
+    if (window.location.protocol === "file:") {
+      noServer(sendable);
+    } else {
+      fetch(window.location.pathname, { method: "HEAD", cache: "no-store" })
+        .then(function (r) { if (r.headers.get("X-ITPD-Inbox") !== "on") { noServer(sendable); } })
+        .catch(function () { noServer(sendable); });
+    }
+  }
 
   each(document.querySelectorAll("form[data-send]"), function (form) {
     var problem = form.querySelector("[data-problem]");
