@@ -748,6 +748,168 @@ h3.sub { margin-top: var(--s-6); }
 .ap-page .ap-blank { flex: 0 0 3rem; min-width: 3rem; }
 @media (max-width: 40rem) { .ap-sign { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---------- Victim Services: Cina Akidąwe and its PEACE Program first, the lines that answer at any hour, safety
+   planning, protection orders and the rest. Only the site's own colours: green is the thing to do next (the crisis
+   line), red is for emergencies only, the emblems' accent red marks the Tribe's own words. ---------- */
+
+/* the jump links: seven short ones, on one line from 1280 px up */
+.vs-jump ul { gap: 0.2rem 1.1rem; }
+.vs-jump a { font-size: 0.96rem; }
+
+/* a dial button for the crisis line (green: the thing to do next), and a larger one for the numbers that matter most */
+.tel-go { background: var(--itpd-green-600); border-color: var(--itpd-green-600); color: var(--itpd-white); }
+.tel-go .i, .tel-go:hover .i { color: var(--itpd-white); }
+.tel-go:hover { background: var(--itpd-green-700); border-color: var(--itpd-green-700); color: var(--itpd-white); }
+.tel-lg { min-height: 3.1rem; padding: 0.45rem 1.15rem; font-size: 1.2rem; }
+
+/* a small bold label over a number, with its hours in a chip */
+.vs-line-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.55rem; margin: 0.65rem 0 0.35rem; font-weight: 700; line-height: 1.3; color: var(--itpd-navy-900); }
+.vs-line-label .chip { font-weight: 700; }
+
+/* ---------- the first band: in danger now, and someone to talk to at any hour ---------- */
+.vs-first { padding-block: var(--s-6) var(--s-6); }
+.vs-first-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr); gap: var(--s-4); }
+/* the emblem at the left of the heading and the words under it; on a phone the emblem sits beside the heading */
+.vs-first-card { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1.2rem; align-items: start; padding: 1.3rem 1.4rem 1.45rem; border-top-width: 5px; box-shadow: var(--shadow); }
+.vs-first-head { display: contents; }
+.vs-first-em { grid-column: 1; grid-row: 1 / span 2; width: 6.6rem; height: 6.6rem; }
+.vs-first-title { grid-column: 2; grid-row: 1; margin: 0.35rem 0 0.45rem; font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.8rem); font-weight: 600; letter-spacing: 0.02em; }
+.vs-first-body { grid-column: 2; grid-row: 2; min-width: 0; }
+.vs-first-911 { border-top-color: var(--priority-1); }
+.vs-first-talk { border-top-color: var(--itpd-green-600); }
+.vs-first-body > p { margin: 0 0 0.6rem; }
+.vs-first-body .tel-list + .vs-line-label { margin-top: 1rem; }
+.vs-first-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.4rem; }
+.vs-first-lines > div > .vs-line-label:first-child { margin-top: 0.1rem; }
+.vs-first-lines .small { margin: 0.5rem 0 0; }
+.vs-exitnote { display: flex; align-items: flex-start; gap: 0.6rem; max-width: 64rem; margin: var(--s-4) 0 0; font-size: 0.95rem; color: var(--itpd-storm-700); }
+.vs-exitnote > .i { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; color: var(--priority-1); }
+.vs-exitnote strong { color: var(--itpd-navy-900); }
+@media (max-width: 1180px) { .vs-first-lines { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .vs-first-grid { grid-template-columns: minmax(0, 1fr); }
+  .vs-first-talk { order: -1; }          /* on a small screen the crisis lines come first: 911 is in the bar at the top */
+}
+@media (max-width: 520px) {
+  .vs-first-card { display: block; padding: 1.05rem 1rem 1.2rem; }
+  .vs-first-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; }
+  .vs-first-em { flex: none; width: 4.2rem; height: 4.2rem; }
+  .vs-first-title { margin: 0; font-size: 1.45rem; }
+}
+
+/* ---------- Cina Akidąwe ---------- */
+.vs-say { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: -0.35rem 0 var(--s-4); color: var(--itpd-storm-700); }
+.say { font-family: var(--font-display); font-size: 1.18rem; font-weight: 500; letter-spacing: 0.05em; color: var(--accent-red); }
+.vs-motto { max-width: 46rem; margin: 0 0 var(--s-4); padding: 0.15rem 0 0.15rem 1rem; border-left: 4px solid var(--accent-red); font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem); font-weight: 500; line-height: 1.25; letter-spacing: 0.03em; text-transform: uppercase; text-wrap: balance; color: var(--itpd-navy-900); }
+.vs-motto span { display: block; margin-top: 0.3rem; font-size: 0.82em; color: var(--accent-red); }
+.vs-lead { font-size: 1.08rem; }
+
+/* the contact cards beside Cina Akidąwe and the PEACE Program */
+.vs-reach { padding: 1.35rem 1.4rem 1.45rem; border-top: 5px solid var(--itpd-green-600); box-shadow: var(--shadow); }
+.vs-reach .contact { gap: 0.3rem; }
+.vs-reach .who { font-size: 1.35rem; }
+.vs-reach .iconline { margin-top: 0.55rem; }
+.vs-reach .small.muted { margin-top: 0.4rem; }
+.vs-reach .tel-list + .vs-line-label, .vs-reach .iconline + .vs-line-label { margin-top: 1rem; }
+
+/* what Cina Akidąwe offers: eight programs, four to a row on a wide screen */
+.vs-programs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.vs-program { display: flex; flex-direction: column; gap: 0.65rem; margin: 0; padding: 1.1rem 1.2rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--itpd-navy-700); border-radius: var(--radius); }
+.vs-program-peace { border-top-color: var(--itpd-green-600); }
+.vs-program-top { display: flex; align-items: center; gap: 0.75rem; }
+.vs-program h4, .vs-services h4, .vs-with h4, .vs-handout h4, .vs-stalking h4 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; line-height: 1.15; letter-spacing: 0.03em; text-transform: uppercase; color: var(--itpd-navy-900); }
+.vs-program h4 a { color: var(--itpd-blue-600); }
+.vs-program p { margin: 0; font-size: 0.96rem; line-height: 1.55; }
+@media (max-width: 1180px) { .vs-programs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* one column: the eight become one white list with a rule between them, so a phone scrolls less */
+@media (max-width: 640px) {
+  .vs-programs { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--itpd-navy-700); border-radius: var(--radius); }
+  .vs-program { gap: 0.45rem; padding: 0.95rem 1rem 1rem; border: 0; border-radius: 0; }
+  .vs-program + .vs-program { border-top: 1px solid var(--itpd-silver-100); }
+  .vs-program .badge { width: 2.4rem; height: 2.4rem; }
+}
+
+/* ---------- the PEACE Program ---------- */
+.vs-quote { max-width: 46rem; margin: 0 0 var(--s-5); padding: 0.95rem 1.25rem; background: var(--card); border-left: 5px solid var(--accent-red); border-radius: var(--radius); }
+.vs-quote p { margin: 0; font-family: var(--font-display); font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem); font-weight: 500; line-height: 1.3; letter-spacing: 0.02em; color: var(--itpd-navy-900); }
+.vs-checks { display: grid; gap: 0.45rem; max-width: var(--measure); margin: 0 0 var(--s-4); padding: 0; list-style: none; }
+.vs-checks li { display: flex; align-items: flex-start; gap: 0.6rem; margin: 0; }
+.vs-checks .i { flex: none; margin-top: 0.3em; color: var(--itpd-green-600); }
+.vs-services .card { border-top: 4px solid var(--itpd-green-600); }
+
+/* ---------- StrongHearts, the line for Native people, set out wide above the others ---------- */
+.vs-feature { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-5); margin-bottom: var(--s-5); padding: 1.5rem 1.6rem; border-top: 5px solid var(--itpd-green-600); box-shadow: var(--shadow); }
+.vs-feature h3 { margin: 0 0 0.5rem; font-size: clamp(1.45rem, 1.25rem + 0.6vw, 1.85rem); font-weight: 600; }
+.vs-feature .eyebrow { margin-bottom: 0.3rem; }
+.vs-feature > div > .vs-line-label { margin-top: 1rem; }
+.vs-feature .vs-checks { margin-bottom: 0; }
+.vs-feature-side { display: flex; flex-direction: column; gap: 0.5rem; padding-left: var(--s-5); border-left: 1px solid var(--line); }
+.vs-feature-side .vs-line-label { margin-top: 0; }
+@media (max-width: 860px) {
+  .vs-feature { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 1.1rem; }
+  .vs-feature-side { padding: var(--s-4) 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* ---------- safety planning ---------- */
+.vs-steps { max-width: none; }
+.vs-steps > li { padding-bottom: 1.1rem; }
+.vs-cols { margin: 0.35rem 0 0.5rem; columns: 2 15rem; column-gap: 2rem; }
+.vs-cols li { break-inside: avoid; }
+.vs-safety aside .card h3 { margin: 0; }
+.vs-with .card, .vs-handout .card, .vs-stalking .card { border-top: 4px solid var(--itpd-navy-700); }
+.vs-with ul, .vs-handout ul, .vs-stalking ul { padding-left: 1.2rem; }
+.vs-with li, .vs-handout li, .vs-stalking li, .vs-watch li, .vs-cols li, .vs-checks li { text-wrap: pretty; }
+.vs-handout .card:first-child { border-top-color: var(--itpd-green-600); }
+.vs-911 { display: flex; align-items: center; gap: 0.5rem; margin-top: auto !important; padding-top: 0.6rem; border-top: 1px solid var(--itpd-silver-100); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--priority-1); }
+.vs-credit { max-width: 62rem; margin: calc(var(--s-5) * -1 + 0.6rem) 0 var(--s-5); }
+
+/* ---------- protection orders ---------- */
+.vs-steps-sm { max-width: 46rem; }
+.vs-steps-sm > li { padding-block: 0.8rem; }
+.vs-steps-sm h3 { margin-bottom: 0.15rem; }
+.vs-steps-sm p { margin: 0; }
+.vs-kspop { gap: 0.7rem; box-shadow: var(--shadow); }
+.vs-kspop-top { display: flex; align-items: center; gap: 1rem; }
+.vs-kspop-em { flex: none; width: 5.6rem; height: 5.6rem; }
+.vs-kspop h3 { font-size: 1.4rem; font-weight: 600; }
+.vs-order-help { gap: 0.6rem; border-top: 4px solid var(--itpd-green-600); }
+.vs-order-help h3 { font-size: 1.25rem; }
+.vs-order-help .vs-checks { gap: 0.6rem; }
+
+/* ---------- if you call the police: the draft manual's own words, folded until asked for ---------- */
+.vs-draft-fold { margin-bottom: 0; }
+.vs-draft-fold > summary { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.vs-draft-fold .fold-body { padding-top: 1rem; }
+.vs-policies { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.vs-policy { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 1.1rem 1.25rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--itpd-blue-600); border-radius: var(--radius); }
+.vs-policy-no { margin: 0; font-family: var(--font-display); font-size: 0.86rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--itpd-blue-700); }
+.vs-policy h3 { margin: 0; font-size: 1.2rem; }
+.vs-policy blockquote { margin: 0.2rem 0 0; }
+.vs-policy blockquote p { margin: 0; }
+
+/* ---------- reporting: what to watch for ---------- */
+.vs-watch .card { border-top: 4px solid var(--itpd-navy-700); }
+.vs-watch ul { padding-left: 1.2rem; }
+
+/* missing persons: room between the two numbers and the cards under them */
+.is-victim-services .btn-row + .grid { margin-top: var(--s-5); }
+
+/* the Leave this page button stays over the page; the foot of the page keeps room for it */
+.is-victim-services .site-footer { padding-bottom: 4.5rem; }
+
+@media (max-width: 768px) {
+  .vs-jump a { font-size: 0.98rem; }
+  .vs-program h4 a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+  .vs-kspop-em { width: 4.6rem; height: 4.6rem; }
+  .vs-cols { columns: 1; }
+}
+@media print {
+  .vs-exitnote { display: none; }
+  .vs-first-card, .vs-reach, .vs-feature, .vs-kspop { box-shadow: none; }
+  .tel-go { background: #fff; color: #000; border: 1px solid #000; }
+  .tel-go .i { color: #000; }
+}
+
 /* ---------- forms ---------- */
 .form { display: grid; gap: var(--s-4); max-width: 44rem; padding: clamp(1.1rem, 0.8rem + 1.6vw, 2rem); background: var(--itpd-white); border: 1px solid var(--line); border-top: 4px solid var(--itpd-navy-700); border-radius: var(--radius); box-shadow: var(--shadow); }
 .form h2, .form h3 { margin-bottom: 0; }
