@@ -69,7 +69,8 @@
   --radius: 4px;
   --circle: 124px;              /* a round mark (84 px on a phone) */
   --ring: 6px;                  /* its silver ring */
-  --emblem: clamp(120px, 11vw, 158px);   /* the home page's six emblems, on the photograph's lower edge (a phone: 3 by 2) */
+  --emblem: clamp(124px, 11.4vw, 164px); /* the home page's eight emblems, four to a row, the first row on the photograph's
+                                           lower edge (a phone: two to a row) */
   --hero-panel: clamp(20rem, 31vw, 30rem); /* the navy panel beside the photograph, with the title and the map */
   --measure: 70ch;
   --shadow: 0 1px 2px rgba(11, 13, 16, 0.08), 0 3px 10px rgba(11, 13, 16, 0.07);
@@ -300,23 +301,33 @@ body { padding-left: var(--rail-w); background: var(--itpd-black); }   /* the ra
   .hero-motto { font-size: 1.1rem; }
 }
 
-/* the six ways in: the department's emblems, half over the photograph; the words under each are the link's own name */
-.quick { position: relative; z-index: 2; max-width: var(--maxw); margin: calc(var(--emblem) / -2 - 6px) auto 0; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
-.quick-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0 clamp(0.75rem, 2.5vw, 2.5rem); }
+/* the eight ways in: the department's emblems, the first row half over the photograph, four to a row (two on a phone);
+   the words under each are the link's own name, and a link to another website says so under its name */
+.quick { position: relative; z-index: 2; max-width: var(--maxw); margin: calc(var(--emblem) / -2 - 6px) auto 0; padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.quick-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1rem; max-width: 70rem; list-style: none; margin: 0 auto; padding: 0 clamp(0.75rem, 2.5vw, 2.5rem); }
 .quick-list li { display: flex; justify-content: center; margin: 0; }
-.quick-list a { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; max-width: 12rem; padding: 0 0.25rem 0.3rem; border-radius: var(--radius); color: var(--itpd-navy-900); text-align: center; text-decoration: none; }
+.quick-list a { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; max-width: 13rem; padding: 0 0.25rem 0.3rem; border-radius: var(--radius); color: var(--itpd-navy-900); text-align: center; text-decoration: none; }
 .quick-circle { display: block; box-sizing: content-box; width: var(--emblem); height: var(--emblem); padding: 2px; border: 3px solid transparent; border-radius: 50%; transition: transform 0.18s var(--ease), border-color 0.18s var(--ease); }
 .quick-circle .em { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 7px rgba(11, 13, 16, 0.38)); }
 .quick-label { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; line-height: 1.15; letter-spacing: 0.03em; text-transform: uppercase; }
+.quick-note { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: -0.25rem; font-size: 0.8rem; font-weight: 600; line-height: 1.2; color: var(--itpd-storm-700); }
+.quick-note .i { width: 0.8rem; height: 0.8rem; color: var(--itpd-blue-600); }
 .quick-list a:hover .quick-circle, .quick-list a:focus-visible .quick-circle { border-color: var(--itpd-green-300); transform: translateY(-3px); }
 .quick-list a:hover .quick-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 @media (prefers-reduced-motion: reduce) { .quick-list a:hover .quick-circle, .quick-list a:focus-visible .quick-circle { transform: none; } }
-.quick-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 0.6rem; margin: 1.3rem 1rem 0; color: var(--itpd-storm-500); }
+.quick-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 0.6rem; margin: 1.5rem 1rem 0; color: var(--itpd-storm-500); }
 .quick-more > span:first-child { font-family: var(--font-display); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
 .quick-more a { display: inline-flex; align-items: center; min-height: 2.2rem; }
 
-/* the three columns: welcome, notices and the office, and the three things to do on this site */
-.home-cols { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(1.5rem, 3vw, 3rem); padding-block: 2.6rem 3.4rem; }
+/* the three columns: the welcome; the notices and the weather; the three things to do on this site. The office's
+   hours and address sit under the notices, or, when the weather is showing beside the notices, under the three dark
+   boxes, so the columns stay even. The order in the page is the order read on a phone. */
+.home-cols { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) minmax(0, 0.92fr); grid-template-rows: auto 1fr; grid-template-areas: "welcome news do" "welcome office do"; align-items: start; gap: 1.25rem clamp(1.5rem, 3vw, 3rem); padding-block: 2.6rem 3.4rem; }
+.home-cols:has(.wx:not([hidden])) { grid-template-areas: "welcome news do" "welcome news office"; }
+.home-welcome { grid-area: welcome; }
+.home-news { grid-area: news; }
+.home-do { grid-area: do; }
+.home-office { grid-area: office; }
 .col-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; margin-bottom: 1rem; font-size: clamp(1.7rem, 1.4rem + 0.8vw, 2.15rem); }
 .col-sep { color: var(--itpd-storm-500); font-weight: 400; }
 .col-all { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.03em; }
@@ -334,14 +345,15 @@ body { padding-left: var(--rail-w); background: var(--itpd-black); }   /* the ra
 .notice-none { display: flex; align-items: flex-start; gap: 0.9rem; padding: 1rem 1.15rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .notice-none .i { width: 1.6rem; height: 1.6rem; margin-top: 0.1rem; color: var(--itpd-storm-500); }
 .notice-none p { margin: 0; }
-.office-card { margin-top: 1.25rem; padding: 1.15rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
-.office-card h3 { font-size: 1.2rem; }
+.office-card { padding: 1.15rem 1.25rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--itpd-navy-900); border-radius: var(--radius); }
+.office-card .office-title { margin-bottom: 0.8rem; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.2; }
 .office-card .iconline { margin: 0 0 0.55rem; }
 .office-card .status { margin: 0.85rem 0 0; }
 @media (max-width: 1100px) {
-  .home-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .home-do { grid-column: 1 / -1; }
+  .home-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "welcome news" "welcome office" "do do"; }
+  .home-cols:has(.wx:not([hidden])) { grid-template-areas: "welcome news" "do office"; }
   .home-do .do-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-cols:has(.wx:not([hidden])) .home-do .do-links { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* the dark boxes: the three things a person can do on this site, each with its emblem */
@@ -444,21 +456,22 @@ body { padding-left: var(--rail-w); background: var(--itpd-black); }   /* the ra
   .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
   .jump { top: 56px; }
 
-  :root { --emblem: clamp(84px, 24vw, 118px); }
+  :root { --emblem: clamp(96px, 15vw, 118px); }
   .hero { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 26px)); }
   .hero-photo { aspect-ratio: 1152 / 488; }
   .hero-panel { display: block; padding: 1rem 1.1rem calc(var(--emblem) / 2 + 2.2rem); }
   .hero-map { display: none; }
   .hero h1 { font-size: 2.05rem; }
   .hero-motto { font-size: 1.05rem; }
-  .quick-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 0.4rem; padding: 0 0.5rem; }
+  .quick-list { gap: 1.2rem 0.5rem; padding: 0 0.5rem; }
   .quick-list a { gap: 0.4rem; }
   .quick-label { font-size: 0.98rem; }
   .quick-more { margin-top: 1rem; gap: 0 1.1rem; }
+  .quick-more > span:first-child { flex-basis: 100%; text-align: center; }
   .quick-more > span[aria-hidden] { display: none; }
   .quick-more a { min-height: 44px; }
 
-  .home-cols { grid-template-columns: minmax(0, 1fr); padding-block: 2rem 2.6rem; }
+  .home-cols, .home-cols:has(.wx:not([hidden])) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "welcome" "news" "do" "office"; gap: 2rem; padding-block: 2rem 2.6rem; }
   .home-do .do-links { grid-template-columns: minmax(0, 1fr); }
   .do-link { min-height: 6.2rem; padding-right: 6.4rem; }
   .do-words { font-size: 1.42rem; }
@@ -487,7 +500,96 @@ body { padding-left: var(--rail-w); background: var(--itpd-black); }   /* the ra
   .card h3 a, .sitemap-page h2 a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
   .table td > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
 }
+/* a phone held upright: the eight emblems two to a row, large enough to read their lettering and to hit */
+@media (max-width: 599px) {
+  :root { --emblem: clamp(112px, 34vw, 150px); }
+  .quick-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 0.75rem; padding: 0 1rem; }
+  .quick-label { font-size: 1.06rem; }
+}
 @media (max-width: 400px) { .brand-name { font-size: 1.18rem; } .masthead-calls { font-size: 0.96rem; } .rail-btn { padding: 0 0.7rem; } }
+
+/* ---------- the home page's weather: the National Weather Service's, read from this site's weather.json ----------
+   weather.js fills the card and the alerts; with no weather to show (or only weather too old to be right) both stay
+   hidden. Colours as everywhere: red only for what is severe (white on it 6.6:1), amber for the other alerts (its words
+   #2E2100 on #FFF1C7, 15:1), navy and storm grey for the rest. */
+
+/* the alerts: a band across the very top of the page, one line each; each opens to the NWS's own words */
+.wx-alerts { background: var(--itpd-navy-900); color: var(--itpd-white); }
+.wx-alert-list { list-style: none; margin: 0; padding: 0; }
+.wx-alert { margin: 0; }
+.wx-alert + .wx-alert { border-top: 1px solid rgba(255, 255, 255, 0.45); }
+.wx-alert.is-severe { background: var(--priority-1); color: var(--itpd-white); }
+.wx-alert.is-advisory { background: #FFF1C7; color: #2E2100; }
+.wx-alert.is-advisory + .wx-alert, .wx-alert + .wx-alert.is-advisory { border-top-color: #D9B95C; }
+.wx-alert-sum { display: flex; align-items: center; gap: 0.6rem 0.9rem; min-height: 3.4rem; padding: 0.55rem clamp(1rem, 0.4rem + 2.4vw, 2.5rem); cursor: pointer; list-style: none; }
+.wx-alert-sum::-webkit-details-marker { display: none; }
+.wx-alert-i { width: 1.6rem; height: 1.6rem; flex: none; }
+.is-advisory .wx-alert-i { color: #8A5300; }
+.wx-alert-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; flex: 1; min-width: 0; line-height: 1.3; }
+.wx-alert-event { font-family: var(--font-display); font-size: 1.28rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+.wx-alert-where, .wx-alert-when { font-size: 1rem; font-weight: 600; }
+.wx-alert-open { flex: none; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.4rem; padding: 0.2rem 0.75rem; border: 2px solid currentColor; border-radius: var(--radius); font-family: var(--font-display); font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.wx-alert-chev { width: 0.8rem; height: 0.8rem; transform: rotate(90deg); transition: transform 0.15s var(--ease); }
+.wx-alert-box[open] .wx-alert-chev { transform: rotate(-90deg); }
+.wx-alert-sum:hover .wx-alert-open-words { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.is-severe .wx-alert-sum:focus-visible { outline-color: var(--itpd-white); outline-offset: -5px; box-shadow: none; }
+.wx-alert-body { padding: 1rem clamp(1rem, 0.4rem + 2.4vw, 2.5rem) 1.1rem; background: var(--itpd-white); color: var(--itpd-ink); border-left: 6px solid var(--priority-1); }
+.is-advisory .wx-alert-body { border-left-color: #B98A16; }
+.wx-alert-body p { max-width: var(--measure); margin: 0 0 0.6rem; }
+.wx-alert-todo { max-width: var(--measure); margin: 0.9rem 0; padding: 0.7rem 0.95rem; background: var(--red-50); border-radius: var(--radius); }
+.is-advisory .wx-alert-todo { background: #FFF7DD; }
+.wx-alert-todo p:last-child { margin-bottom: 0; }
+.wx-alert-body .wx-alert-todo-head { margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red-800); }
+.is-advisory .wx-alert-todo-head { color: #6B4100; }
+.wx-alert-body .wx-alert-from { margin: 0; font-size: 0.9rem; color: var(--itpd-storm-700); }
+.wx-alerts-foot { margin: 0; padding: 0.35rem clamp(1rem, 0.4rem + 2.4vw, 2.5rem); font-size: 0.9rem; line-height: 1.5; color: var(--itpd-silver-300); }
+.wx-alerts-foot a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.2rem; margin-right: 1.1rem; color: var(--itpd-white); font-weight: 600; white-space: nowrap; }
+.wx-alerts-by { margin-right: 0.6rem; }
+.wx-alerts-foot a:hover { color: var(--itpd-green-300); }
+.wx-alerts-foot a .i { width: 0.75rem; height: 0.75rem; }
+.wx-alerts :focus-visible { outline-color: var(--focus-dark); box-shadow: none; }
+.wx-alert-body :focus-visible { outline-color: var(--focus); }
+
+/* the card, beside the notices: now, the next two periods, whether an alert is in effect, and where it came from */
+.wx { margin-top: 1.25rem; padding: 1.1rem 1.25rem 1rem; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--itpd-navy-700); border-radius: var(--radius); }
+.wx-title { font-size: 1.2rem; margin-bottom: 0.85rem; }
+.wx-now { display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "art temp sky" "more more more"; align-items: center; gap: 0.6rem 0.85rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--itpd-silver-100); }
+.wx-now-art { grid-area: art; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--blue-50); color: var(--itpd-navy-700); }
+.wx-now-i { width: 2.1rem; height: 2.1rem; }
+.wx-temp { grid-area: temp; margin: 0; font-family: var(--font-display); font-size: 3.1rem; font-weight: 600; line-height: 0.95; letter-spacing: -0.01em; color: var(--itpd-navy-900); font-variant-numeric: tabular-nums; }
+.wx-deg { margin-left: 0.08rem; font-size: 1.35rem; font-weight: 500; vertical-align: 1.2rem; }
+.wx-sky { grid-area: sky; margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; color: var(--itpd-navy-900); }
+.wx-more { grid-area: more; margin: 0; font-size: 0.92rem; line-height: 1.45; color: var(--itpd-storm-700); }
+.wx-periods { list-style: none; margin: 0; padding: 0; }
+.wx-period { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.8rem; margin: 0; padding: 0.8rem 0; border-bottom: 1px solid var(--itpd-silver-100); }
+.wx-period-art { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--itpd-silver-50); color: var(--itpd-navy-700); }
+.wx-period-i { width: 1.35rem; height: 1.35rem; }
+.wx-period-words p { margin: 0; }
+.wx-period-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.7rem; margin-bottom: 0.15rem !important; }
+.wx-period-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--itpd-navy-900); }
+.wx-period-temp { font-weight: 700; color: var(--itpd-navy-900); font-variant-numeric: tabular-nums; }
+.wx-period-detail { font-size: 0.92rem; line-height: 1.45; color: var(--itpd-storm-700); }
+.wx-alertline { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.85rem 0 0; font-size: 0.95rem; line-height: 1.4; }
+.wx-alertline .i { margin-top: 0.2em; }
+.wx-alertline.is-on { padding: 0.55rem 0.75rem; background: var(--red-50); border-left: 4px solid var(--priority-1); border-radius: var(--radius); color: var(--red-800); font-weight: 700; }
+.wx-alertline.is-on a { color: var(--red-800); }
+.wx-alertline.is-clear .i { color: var(--itpd-green-600); }
+.wx-foot { margin: 0.85rem 0 0; font-size: 0.88rem; line-height: 1.45; color: var(--itpd-storm-500); }
+.wx-updated { display: block; margin-bottom: 0.15rem; }
+.wx-nws .i { width: 0.75rem; height: 0.75rem; margin-left: 0.3rem; }
+
+@media (max-width: 768px) {
+  .wx-alert-sum { align-items: flex-start; padding-block: 0.7rem; }
+  .wx-alert-i { margin-top: 0.15rem; }
+  .wx-alert-event { font-size: 1.15rem; }
+  .wx-alert-open { min-height: 2.75rem; padding-inline: 0.6rem; }
+  .wx-alerts-foot { padding-block: 0.5rem 0.25rem; }
+  .wx-alerts-asof, .wx-alerts-by { display: block; }
+  .wx-alerts-foot a { min-height: 44px; }
+  .wx-nws { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+  .wx-temp { font-size: 2.8rem; }
+}
+@media print { .wx-alerts, .wx { display: none !important; } }
 
 /* ---------- bands: each section of a page is a full-width band; white, or a silver tint ---------- */
 .band { padding-block: var(--band-pad); }
@@ -748,6 +850,22 @@ h3.sub { margin-top: var(--s-6); }
 .ap-page .ap-blank { flex: 0 0 3rem; min-width: 3rem; }
 @media (max-width: 40rem) { .ap-sign { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---------- the home page on a phone held upright: in the cards under "Which number to call" and "At the office",
+   each emblem beside its heading and the words under both, the full width of the card (after 30-parts, whose phone
+   sizes these replace) ---------- */
+@media (max-width: 599px) {
+  .card-call-body { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); align-items: center; column-gap: 0.9rem; }
+  .card-call .card-em { float: none; width: 4.6rem; height: 4.6rem; margin: 0; }
+  .card-call h3 { margin: 0; }
+  .card-call .card-call-body p { grid-column: 1 / -1; }
+  .card-call .card-call-body h3 + p { margin-top: 0.8rem; }
+  .card-office { grid-template-columns: 4.4rem minmax(0, 1fr); grid-template-areas: "em title" "words words"; align-items: center; gap: 0.7rem 0.9rem; }
+  .card-office-words { display: contents; }
+  .card-office .card-em { grid-area: em; width: 4.4rem; height: 4.4rem; }
+  .card-office h3 { grid-area: title; margin: 0; }
+  .card-office-words p { grid-area: words; }
+}
+
 /* ---------- Victim Services: Cina Akidąwe and its PEACE Program first, the lines that answer at any hour, safety
    planning, protection orders and the rest. Only the site's own colours: green is the thing to do next (the crisis
    line), red is for emergencies only, the emblems' accent red marks the Tribe's own words. ---------- */
@@ -977,6 +1095,8 @@ h3.sub { margin-top: var(--s-6); }
   --ground: #E6EBF1;        /* the page behind everything (was white) */
   --ground-band: #D9E1EA;   /* every other section, a shade deeper */
   --card: #FFFFFF;          /* boxes and cards: white, so they stand out on the grey */
+  --itpd-storm-500: #525D6A; /* the quieter grey words, a shade darker than on white so they stay easy to read on the
+                                grey (5.1 to 1 on the deeper grey, 5.6 on the page, 6.7 on white; WCAG AA asks 4.5) */
 }
 
 .page { background: var(--ground); }
